@@ -1,0 +1,227 @@
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  font-family:'Almendra',serif;color:#f5ecd0;
+  background:radial-gradient(circle at 50% 30%,#1a6350,#0a2b24 70%);
+}
+.screen{display:none;min-height:100%;padding:24px;
+  flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center}
+.screen.active{display:flex}
+h1{font-size:44px;margin-bottom:8px}
+input{width:100%;max-width:525px;padding:20px;border-radius:16px;
+  border:2px solid #2d4d44;background:#0b2620;color:#f5ecd0;
+  font:inherit;font-size:18px;text-align:center}
+input::placeholder{color:#6f8a82;letter-spacing:6px}
+#name::placeholder{letter-spacing:0}
+#code{text-transform:uppercase;letter-spacing:6px}
+.btn{width:100%;max-width:525px;padding:20px;border:0;border-radius:16px;
+  background:#f2b038;color:#2a1a00;font:inherit;font-size:18px;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.35}
+.btn.small{width:auto;padding:20px 28px}
+.btn.ghost{background:transparent;border:2px solid #f2b038;color:#f2b038}
+.row{display:flex;gap:12px;width:100%;max-width:525px}
+.row input{flex:1;min-width:0}
+.msg{min-height:22px;color:#ffb4a2}
+.big{font-size:42px;letter-spacing:8px;color:#f2b038}
+#players{list-style:none;width:100%;max-width:525px;display:grid;gap:8px}
+#players li{background:#0b2620;border-radius:12px;padding:14px;font-size:18px}
+#wait{min-height:22px;opacity:.8}
+
+/* background ng intro */
+#lobby{
+  background:
+    linear-gradient(rgba(5,25,20,.55), rgba(5,25,20,.75)),
+    url('bg.png') center top / cover no-repeat;
+}
+
+/* ---- GAME ---- */
+#game{justify-content:flex-start;padding:12px;gap:10px}
+#opps{display:flex;gap:10px;justify-content:center;width:100%}
+.opp{background:#0b2620;border:2px solid #2d4d44;border-radius:12px;padding:8px 14px;font-size:15px}
+.opp.on{border-color:#f2b038}
+#status{min-height:40px;font-size:17px}
+#melds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;min-height:60px}
+.meld{background:#0b262055;border:1px dashed #2d4d44;border-radius:10px;padding:4px;display:flex;gap:3px;align-items:center}
+.meld small{font-size:11px;opacity:.7;margin-right:2px}
+#center{display:flex;gap:20px;justify-content:center}
+#hand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%}
+.card{display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:66px;border-radius:8px;background:#fdf6e3;color:#111;
+  font-size:19px;font-weight:bold;cursor:pointer;user-select:none;border:2px solid #fdf6e3}
+.card.red{color:#c0392b}
+.card.sel{transform:translateY(-12px);border-color:#f2b038;box-shadow:0 0 8px #f2b038}
+.card.back{background:repeating-linear-gradient(45deg,#8a2a2a,#8a2a2a 6px,#6e1f1f 6px,#6e1f1f 12px);color:#fff;border-color:#fdf6e3}
+.card.empty{background:transparent;border:2px dashed #2d4d44}
+.card.mini{width:32px;height:46px;font-size:14px;cursor:pointer}
+#actions,#actions2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#actions .btn{padding:14px 16px;font-size:16px}
+#actions2 .btn{padding:12px 20px;font-size:15px}
+#toast{min-height:20px;color:#ffb4a2;font-size:15px}
+
+/* mas maluwag na spacing */
+#game{gap:18px;padding:16px 12px}
+#opps{gap:24px;margin-top:8px}
+.opp{min-width:110px;padding:12px 18px;line-height:1.5}
+#status{margin:4px 0}
+#melds{gap:16px 14px}
+.meld{padding:6px 8px;gap:5px}
+#center{gap:32px;margin:6px 0}
+#hand{gap:14px 10px;padding:12px 6px 4px}
+#actions,#actions2{gap:12px}
+#players{gap:14px}
+#players li{padding:16px}
+/* ayos ng baraha */
+.grp{display:flex;gap:6px;padding:6px;border-radius:12px}
+.grp.ok{background:#f2b03822;border:1px solid #f2b03888}
+#hand.shuf .card{animation:shuf .35s ease}
+@keyframes shuf{
+  0%{transform:translateX(-20px) rotate(-8deg);opacity:.3}
+  100%{transform:none;opacity:1}
+}
+/* baba kada player */
+#opps{align-items:flex-start;justify-content:space-around}
+.oppcol{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:48%}
+.oppmelds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.oppmelds .card.mini{width:24px;height:36px;font-size:11px;border-width:1px}
+#melds{min-height:0}
+/* baba kada player */
+#opps{align-items:flex-start;justify-content:space-around}
+.oppcol{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:48%}
+.oppmelds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.oppmelds .card.mini{width:24px;height:36px;font-size:11px;border-width:1px}
+#melds{min-height:0}
+/* ---- HARD COMPUTER (idagdag sa dulo ng style.css) ---- */
+.opp.bot{border-color:#c0392b;position:relative}
+.opp.bot.on{border-color:#f2b038;box-shadow:0 0 10px #f2b03866}
+.opp.bot .tag{
+  display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;
+  background:#c0392b;color:#fff;font-size:11px;letter-spacing:1px;
+  text-transform:uppercase;vertical-align:middle}
+.opp.thinking::after{
+  content:'...';display:block;color:#f2b038;letter-spacing:4px;
+  animation:think 1s steps(4,end) infinite;overflow:hidden;width:1.6em;margin:0 auto}
+@keyframes think{
+  0%{width:0}
+  100%{width:1.6em}
+}
+.card.bot-pick{animation:botpick .45s ease}
+@keyframes botpick{
+  0%{transform:translateY(-24px) scale(1.15);opacity:.2}
+  100%{transform:none;opacity:1}
+}
+
+/* ---- MUSIC ---- */
+#btnMusic{position:fixed;top:12px;right:12px;z-index:10;width:48px;height:48px;border-radius:50%;
+  border:2px solid #f2b038;background:#0b2620cc;color:#f5ecd0;font-size:22px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0}
+#btnMusic.off{opacity:.6;border-color:#2d4d44}
+#btnMusic:active{transform:scale(.92)}
+
+/* ---- MGA TAPON ---- */
+#discBox{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px}
+#discBox[hidden]{display:none}
+.dpanel{background:#0b2620;border:2px solid #f2b038;border-radius:16px;padding:16px;max-width:560px;width:100%;max-height:85vh;overflow:auto;text-align:left}
+.dhead{display:flex;justify-content:space-between;align-items:center;font-size:22px;margin-bottom:10px}
+.dhead .btn{padding:8px 16px;font-size:15px}
+.dcol{margin:12px 0}
+.dcards{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.card.mini.taken{opacity:.35;text-decoration:line-through}
+.dnote{opacity:.7;font-size:13px;margin-top:8px}
+#pile .card{cursor:pointer}
+
+/* ---- MENU NG LEBEL ---- */
+#lvBox{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px}
+#lvBox[hidden]{display:none}
+.lvbtn{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;border-radius:14px;
+  border:2px solid #2d4d44;background:#0b2620;color:#f5ecd0;font:inherit;cursor:pointer}
+.lvbtn b{display:block;font-size:20px;color:#f2b038;margin-bottom:4px}
+.lvbtn span{font-size:14px;opacity:.85;line-height:1.4}
+.lvbtn.last{border-color:#f2b038}
+.lvbtn:active{transform:scale(.98)}
+.opp .tag.normal{background:#2d7d46}
+.opp .tag.hard{background:#c0392b}
+.opp .tag.super{background:#6c2bd9}
+.btn.dim{opacity:.55}
+
+/* ---- LANDSCAPE: kita ang buong laro nang walang scroll ---- */
+@media (orientation:landscape) and (max-height:700px){
+  #game.active{
+    display:grid;height:100vh;height:100dvh;overflow:hidden;
+    grid-template-columns:150px minmax(0,1fr) 160px;
+    grid-template-rows:auto auto auto minmax(0,1fr) auto;
+    grid-template-areas:
+      "opps status  actions"
+      "opps center  actions"
+      "opps melds   actions"
+      "opps hand    toast"
+      "opps hand    actions2";
+    gap:6px 10px;padding:8px 10px;align-content:stretch;
+    --cw:min(5.4vw,9vh,44px);
+  }
+  #opps{grid-area:opps;flex-direction:column;gap:10px;margin:0;width:auto;align-items:stretch;justify-content:flex-start;overflow:auto}
+  #status{grid-area:status;font-size:14px;line-height:1.3;min-height:0;margin:0}
+  #center{grid-area:center;gap:16px;margin:0}
+  #melds{grid-area:melds;gap:6px;min-height:0;align-items:center}
+  #hand{grid-area:hand;gap:8px 5px;padding:6px 0 0;align-content:flex-start;overflow:auto}
+  #actions{grid-area:actions;gap:6px;align-content:flex-start;justify-content:flex-start}
+  #toast{grid-area:toast;font-size:12px;min-height:0}
+  #actions2{grid-area:actions2;flex-direction:column;gap:6px}
+
+  .oppcol{max-width:none;width:100%;gap:6px}
+  #game .opp{min-width:0;width:100%;padding:6px 8px;font-size:13px;line-height:1.3}
+  #game .oppmelds{gap:4px}
+  #game .oppmelds .card.mini{width:20px;height:29px;font-size:9px}
+
+  #game .card{width:var(--cw);height:calc(var(--cw)*1.42);font-size:calc(var(--cw)*.42);border-radius:6px}
+  #game .card.mini{width:calc(var(--cw)*.74);height:calc(var(--cw)*1.05);font-size:calc(var(--cw)*.32);border-radius:5px}
+  #game .oppmelds .card.mini{width:20px;height:29px;font-size:9px}
+  #game .card.sel{transform:translateY(-8px)}
+  #game .meld{padding:3px 5px;gap:3px}
+  #game .grp{gap:3px;padding:3px}
+
+  #game #actions .btn{width:calc(50% - 3px);padding:9px 4px;font-size:13px;border-radius:10px}
+  #game #actions2 .btn{width:100%;padding:8px;font-size:13px;border-radius:10px}
+
+  #btnMusic{top:auto;bottom:6px;left:6px;right:auto;width:34px;height:34px;font-size:16px}
+}
+
+/* ---- maiikling screen: siksik na lobby ---- */
+@media (max-height:520px){
+  .screen{padding:10px;gap:8px}
+  h1{font-size:28px;margin-bottom:2px}
+  input{padding:10px;font-size:15px;border-radius:12px}
+  .btn{padding:10px;font-size:15px;border-radius:12px}
+  .btn.small{padding:10px 18px}
+  .big{font-size:30px}
+  #players li{padding:8px}
+}
+
+/* ---- GITNANG KAHON (resulta / Draw) ---- */
+#modal{position:fixed;inset:0;z-index:40;background:#000b;display:flex;align-items:center;justify-content:center;padding:12px}
+#modal[hidden]{display:none}
+.mpanel{background:#0b2620;border:3px solid #f2b038;border-radius:20px;padding:22px 24px;width:100%;max-width:440px;
+  max-height:92vh;overflow:auto;text-align:center;box-shadow:0 10px 40px #000a;animation:mpop .25s ease}
+@keyframes mpop{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.mtitle{font-size:30px;color:#f2b038;margin-bottom:10px;line-height:1.2}
+.mtext{font-size:17px;line-height:1.5;margin-bottom:12px}
+.mlist{margin:6px 0 14px;display:grid;gap:6px}
+.mlist div{display:flex;justify-content:space-between;gap:12px;background:#12392f;border-radius:10px;padding:8px 14px;font-size:16px}
+.mlist div.win{background:#f2b03833;border:1px solid #f2b038}
+.mbtns{display:grid;gap:10px;margin-top:6px}
+.mbtns .btn{max-width:none;width:100%;padding:16px}
+@media (orientation:landscape) and (max-height:520px){
+  .mpanel{padding:12px 18px;max-width:560px}
+  .mtitle{font-size:22px;margin-bottom:4px}
+  .mtext{font-size:14px;margin-bottom:6px}
+  .mlist{margin:4px 0 8px;gap:4px}
+  .mlist div{padding:5px 12px;font-size:14px}
+  .mbtns{grid-template-columns:1fr 1fr;gap:8px}
+  .mbtns .btn{padding:10px;font-size:15px}
+}
+
+/* ---- DRAG NG BARAHA ---- */
+#hand .card{touch-action:none;cursor:grab}
+#hand .card.dragging{opacity:.25}
+.drag-clone{position:fixed;z-index:60;pointer-events:none;margin:0;transform:scale(1.12) rotate(-3deg);
+  box-shadow:0 8px 20px #000a;opacity:.95;transition:none;animation:none}
